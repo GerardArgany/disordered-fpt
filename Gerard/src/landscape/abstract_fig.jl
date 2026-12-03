@@ -184,4 +184,8 @@ fig = plot(p1, p2, p3, layout = (1, 3), size = (1200, 350), margin=5Plots.mm)
 
 
 # Ensure the output directory exists before saving (avoids directory not found errors)
-mkpath(figure_dir("publication", "abstract")); savefig(fig, joinpath(figure_dir("publication", "abstract"), "MFPT_configurations_horizontal.pdf"))
+output_dir = figure_dir("publication", "abstract")
+mkpath(output_dir)
+savefig(fig, joinpath(output_dir, "MFPT_configurations_horizontal.pdf"))
+savefig(p2, joinpath(output_dir, "MFPT_configuration_above.pdf"))
+savefig(p3, joinpath(output_dir, "MFPT_configuration_below.pdf"))
